@@ -1,0 +1,61 @@
+# Cenario clock: CLOCK (segunda oportunidade)
+# Executar com: --vpages 30 --pframes 4 --threshold 1 --vm CLOCK
+# Formato: tempo_cpu_ms, tempo_bloqueio_ms, nice, [paginas]  (positivo = leitura, negativo = escrita)
+#
+# O que o algoritmo faz: As frames formam uma lista circular com um ponteiro. Se a frame apontada
+# tem R=1, R passa a 0 e o ponteiro avanca (segunda oportunidade); se tem R=0 e a vitima. A nova
+# pagina fica no lugar da vitima e o ponteiro avanca. A procura seguinte recomeca onde a anterior
+# terminou.
+#
+# Vantagem que este cenario mostra: Aproxima o LRU usando so 1 bit por frame, sem timestamps nem
+# pesquisa por todas as frames. Salva paginas usadas depois de lhes ser limpo o R (resgates) e faz
+# menos faltas que o FIFO. Nota: nesta sequencia curta ate fica melhor que o LRU, o que e
+# coincidencia da sequencia (em media o LRU e melhor, ver cenario lru).
+#
+# Situacoes que acontecem neste cenario:
+#   - relogio a comecar vazio e a encher a medida que as paginas entram
+#   - volta completa (todos com R=1: todos passam a 0 e sai o do ponteiro)
+#   - ponteiro a passar do ultimo slot para o primeiro (volta ao inicio)
+#   - vitima logo no ponteiro (nenhuma frame saltada)
+#   - frames saltadas com R=1 -> R=0 (segunda oportunidade)
+#   - pagina resgatada: R foi a 0 mas houve hit antes da proxima passagem
+#   - a pesquisa seguinte recomeca onde a anterior terminou
+#   - swap-in, swap-out novo e atualizado, descartada com e sem copia em swap
+#
+# Resultados (acessos=16, frames=4, threshold=1); RANDOM e NRU: media de varias execucoes quando ha aleatoriedade
+#   algoritmo   page faults   swap-in   swap-out   swap total
+#   FIFO               15         5          5           10
+#   RANDOM          11.94      2.88       4.88         7.76
+#   LRU                14         5          5           10
+#   NRU             12.69      2.69       3.69         6.38
+#   CLOCK              11         3          5            8
+#
+# W7: falta(1o acesso)
+# W2: falta(1o acesso)
+# R5: falta(1o acesso)
+# W9: falta(1o acesso)
+100,0,0,[-7,-2,5,-9]
+# R6: volta ao inicio, saltou 4, volta completa, expulsa v7(suja), swap-out novo, falta(1o acesso)
+100,0,0,[6]
+# R5: resgatada, hit
+100,0,0,[5]
+# R7: saltou 0, expulsa v2(suja), swap-out novo, falta(swap-in)
+100,0,0,[7]
+# R2: saltou 1, expulsa v9(suja), swap-out novo, falta(swap-in)
+100,0,0,[2]
+# W5: resgatada, hit
+100,0,0,[-5]
+# R1: volta ao inicio, saltou 4, volta completa, expulsa v6(limpa), descartada, falta(1o acesso)
+100,0,0,[1]
+# W4: saltou 0, expulsa v7(limpa), descartada (copia em swap mantida), falta(1o acesso)
+100,0,0,[-4]
+# R6: saltou 0, expulsa v5(suja), swap-out novo, falta(1o acesso)
+100,0,0,[6]
+# W2: resgatada, hit
+100,0,0,[-2]
+# W9: volta ao inicio, saltou 4, volta completa, expulsa v2(suja), swap-out atualizado, falta(swap-in)
+100,0,0,[-9]
+# R1: resgatada, hit
+100,0,0,[1]
+# W4: resgatada, hit
+100,0,0,[-4]

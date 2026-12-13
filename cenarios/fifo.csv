@@ -1,0 +1,48 @@
+# Cenario fifo: FIFO (First-In, First-Out)
+# Executar com: --vpages 30 --pframes 3 --threshold 1 --vm FIFO
+# Formato: tempo_cpu_ms, tempo_bloqueio_ms, nice, [paginas]  (positivo = leitura, negativo = escrita)
+#
+# O que o algoritmo faz: Expulsa sempre a pagina que esta ha mais tempo em RAM (a primeira a ter
+# entrado), mesmo que tenha sido usada agora. Um hit nao muda a ordem.
+#
+# Vantagem que este cenario mostra: Muito simples e barato (so uma fila, nada a atualizar nos
+# acessos). Neste cenario (sequencia de Belady) faz MENOS faltas que o LRU (9 contra 10): o LRU
+# protege paginas usadas ha pouco que o programa so volta a pedir mais tarde, e o FIFO nao. Empata
+# com o CLOCK. (RANDOM e NRU, em media, ficam um pouco abaixo por sorte, mas sao menos
+# previsiveis.) Com --pframes 4 o FIFO faz MAIS faltas do que com 3 (anomalia de Belady).
+#
+# Situacoes que acontecem neste cenario:
+#   - encher a memoria sem evicoes (primeiro acesso)
+#   - hit sem alterar a ordem da fila
+#   - expulsar a mais antiga mesmo tendo sido usada (hit) antes
+#   - expulsar pagina limpa sem copia em swap (descartada)
+#   - expulsar pagina suja (swap-out novo)
+#   - falta numa pagina que esta em swap (swap-in)
+#   - expulsar pagina limpa que ja tem copia em swap (descartada, copia mantida)
+#   - pagina suja outra vez -> swap-out atualizado (ja existia)
+#   - pagina descartada volta como primeiro acesso
+#
+# Resultados (acessos=12, frames=3, threshold=1); RANDOM e NRU: media de varias execucoes quando ha aleatoriedade
+#   algoritmo   page faults   swap-in   swap-out   swap total
+#   FIFO                9         3          4            7
+#   RANDOM           8.75      2.12       2.56         4.68
+#   LRU                10         3          4            7
+#   NRU               8.5       1.5       2.38         3.88
+#   CLOCK               9         3          4            7
+#
+# W1: falta(1o acesso)
+# W2: falta(1o acesso)
+# W3: falta(1o acesso)
+100,0,0,[-1,-2,-3]
+# R4: expulsa v1(suja), swap-out novo, falta(1o acesso)
+# R1: expulsa v2(suja), swap-out novo, falta(swap-in)
+# R2: expulsa v3(suja), swap-out novo, falta(swap-in)
+100,0,0,[4,1,2]
+# R5: expulsa v4(limpa), descartada, falta(1o acesso)
+# R1: hit
+# W2: hit
+100,0,0,[5,1,-2]
+# R3: expulsa v1(limpa), descartada (copia em swap mantida), falta(swap-in)
+# R4: expulsa v2(suja), swap-out atualizado, falta(1o acesso)
+# R5: hit
+100,0,0,[3,4,5]

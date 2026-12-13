@@ -1,0 +1,5 @@
+# multi/cpu_b: processo CPU-bound. Total CPU = 2100 ms. Termina antes do cpu_a e do cpu_c.
+# tempo_cpu_ms, tempo_bloqueio_ms, nice, [paginas]  (positivo = leitura, negativo = escrita)
+700,0,0,[10,11,-12,13]
+700,100,0,[10,11,14,-15]
+700,0,0,[10,-12,16,17]

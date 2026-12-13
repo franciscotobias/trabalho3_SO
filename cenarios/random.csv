@@ -1,0 +1,36 @@
+# Cenario random: RANDOM
+# Executar com: --vpages 30 --pframes 4 --threshold 1 --vm RANDOM
+# Formato: tempo_cpu_ms, tempo_bloqueio_ms, nice, [paginas]  (positivo = leitura, negativo = escrita)
+#
+# O que o algoritmo faz: Quando e preciso expulsar, escolhe ao acaso uma das paginas em RAM
+# (qualquer posicao da lista, suja ou limpa).
+#
+# Vantagem que este cenario mostra: Nao tem 'pior caso' previsivel. Num ciclo maior que a memoria
+# (5 paginas em 4 frames) o FIFO, o LRU e o CLOCK falham SEMPRE (expulsam justamente a que vai ser
+# pedida a seguir); o RANDOM acerta muitas vezes por sorte. E nao precisa de guardar nenhuma
+# informacao sobre os acessos.
+#
+# Situacoes que acontecem neste cenario:
+#   - vitima na primeira, numa do meio e na ultima posicao da lista
+#   - vitima suja (swap-out) e vitima limpa (descartada)
+#   - swap-in, swap-out novo e atualizado, descartada com e sem copia em swap
+#   - hits (o que o FIFO/LRU/CLOCK nao conseguem neste ciclo)
+#
+# Resultados (acessos=50, frames=4, threshold=1); RANDOM e NRU: media de varias execucoes quando ha aleatoriedade
+#   algoritmo   page faults   swap-in   swap-out   swap total
+#   FIFO               50        27          9           36
+#   RANDOM          21.25     10.12       5.56        15.68
+#   LRU                50        27          9           36
+#   NRU                32         9       3.38        12.38
+#   CLOCK              50        27          9           36
+#
+100,0,0,[1,-2,-3,-4,5]
+100,0,0,[1,-2,3,-4,5]
+100,0,0,[1,2,-3,4,5]
+100,0,0,[1,2,3,4,5]
+100,0,0,[1,2,3,4,5]
+100,0,0,[1,2,3,4,5]
+100,0,0,[1,2,3,4,5]
+100,0,0,[1,2,3,4,5]
+100,0,0,[1,-2,-3,-4,5]
+100,0,0,[1,-2,3,-4,5]

@@ -1,0 +1,10 @@
+# multi/mem_a: pressao de memoria. 3 processos (mem_a, mem_b, mem_c) com 5 paginas "quentes" cada
+# disputam as mesmas frames. Executar com --pframes 8 --threshold 1: ha evicoes de paginas de
+# OUTROS processos, swap-out de paginas sujas e swap-in quando voltam a ser usadas.
+# tempo_cpu_ms, tempo_bloqueio_ms, nice, [paginas]  (positivo = leitura, negativo = escrita)
+150,0,0,[1,2,-3,4,5,1,2]
+150,0,0,[1,2,3,-4,5,6,-1]
+150,0,0,[7,1,2,-3,8,1,2]
+150,0,0,[1,2,3,4,5,-6,7]
+150,0,0,[1,-2,3,8,5,1,2]
+150,0,0,[1,2,-3,4,5,6,1]

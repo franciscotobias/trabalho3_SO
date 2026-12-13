@@ -1,0 +1,76 @@
+# Cenario lru: LRU (Least Recently Used)
+# Executar com: --vpages 30 --pframes 4 --threshold 1 --vm LRU
+# Formato: tempo_cpu_ms, tempo_bloqueio_ms, nice, [paginas]  (positivo = leitura, negativo = escrita)
+#
+# O que o algoritmo faz: Expulsa a pagina cujo ultimo acesso (last_accessed) e o mais antigo. Cada
+# hit atualiza esse instante.
+#
+# Vantagem que este cenario mostra: Aproveita a localidade temporal: paginas usadas ha pouco
+# tendem a voltar a ser usadas. Aqui ha 3 paginas 'quentes' (2, 4 e 7) e varias paginas 'frias'
+# que passam uma vez. O LRU nunca expulsa as quentes; o FIFO expulsa-as quando ficam as mais
+# antigas, e o CLOCK/NRU/RANDOM nao sabem a ordem exata dos acessos.
+#
+# Situacoes que acontecem neste cenario:
+#   - vitima diferente da mais antiga a entrar (o hit 'salva' a pagina)
+#   - vitima suja (swap-out) e vitima limpa (descartada)
+#   - swap-in, swap-out novo e atualizado
+#   - descartada com e sem copia em swap, primeiro acesso depois de descartada
+#
+# Resultados (acessos=40, frames=4, threshold=1); RANDOM e NRU: media de varias execucoes quando ha aleatoriedade
+#   algoritmo   page faults   swap-in   swap-out   swap total
+#   FIFO               22         2          4            6
+#   RANDOM          21.12      1.62       3.81         5.43
+#   LRU                13         2          4            6
+#   NRU             35.38      0.38       2.38         2.76
+#   CLOCK              22         2          4            6
+#
+# R4: falta(1o acesso)
+# W5: falta(1o acesso)
+# R1: falta(1o acesso)
+# W6: falta(1o acesso)
+100,0,0,[4,-5,1,-6]
+# R4: hit
+# R2: expulsa v5(suja), swap-out novo, falta(1o acesso)
+# R7: expulsa v1(limpa), descartada, falta(1o acesso)
+# R8: expulsa v6(suja), swap-out novo, falta(1o acesso)
+100,0,0,[4,2,7,8]
+# R4: hit
+# R2: hit
+# R7: hit
+# R6: expulsa v8(limpa), descartada, falta(swap-in)
+100,0,0,[4,2,7,6]
+# R4: hit
+# R2: hit
+# R7: hit
+# R4: hit
+100,0,0,[4,2,7,4]
+# W5: expulsa v6(limpa), descartada (copia em swap mantida), falta(swap-in)
+# R2: hit
+# R7: hit
+# R4: hit
+100,0,0,[-5,2,7,4]
+# R8: expulsa v5(suja), swap-out atualizado, falta(1o acesso)
+# R2: hit
+# R7: hit
+# R4: hit
+100,0,0,[8,2,7,4]
+# R2: hit
+# R1: expulsa v8(limpa), descartada, falta(1o acesso)
+# R7: hit
+# R2: hit
+100,0,0,[2,1,7,2]
+# R4: hit
+# W1: hit
+# R2: hit
+# R7: hit
+100,0,0,[4,-1,2,7]
+# R3: expulsa v4(limpa), descartada, falta(1o acesso)
+# R2: hit
+# W8: expulsa v1(suja), swap-out novo, falta(1o acesso)
+# R7: hit
+100,0,0,[3,2,-8,7]
+# R3: hit
+# R8: hit
+# R3: hit
+# W2: hit
+100,0,0,[3,8,3,-2]

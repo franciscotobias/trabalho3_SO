@@ -1,0 +1,8 @@
+# multi/mem_b: ver mem_a.csv. Conjunto de trabalho diferente, com mais escritas.
+# tempo_cpu_ms, tempo_bloqueio_ms, nice, [paginas]  (positivo = leitura, negativo = escrita)
+150,0,0,[11,12,-13,14,15,11,12]
+150,0,0,[11,-12,13,14,-15,16,11]
+150,0,0,[17,11,12,-13,18,11,12]
+150,0,0,[11,12,13,-14,15,-16,17]
+150,0,0,[11,12,-13,18,15,11,12]
+150,0,0,[11,12,13,14,-15,16,11]

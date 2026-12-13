@@ -1,0 +1,11 @@
+# multi/io_a: processo interativo: bursts curtos de CPU seguidos de bloqueio (E/S).
+# Mostra o block_worker a trabalhar e, no MLFQ, o processo a manter-se nos niveis altos
+# (nunca gasta o quantum todo) enquanto o cpu_a e despromovido.
+# tempo_cpu_ms, tempo_bloqueio_ms, nice, [paginas]  (positivo = leitura, negativo = escrita)
+50,150,0,[30,-31]
+50,150,0,[30,32]
+50,150,0,[30,-31]
+50,150,0,[30,33]
+50,150,0,[30,-31]
+50,150,0,[30,32]
+50,0,0,[30,-31]

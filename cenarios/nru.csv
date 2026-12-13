@@ -1,0 +1,65 @@
+# Cenario nru: NRU (Not Recently Used)
+# Executar com: --vpages 30 --pframes 4 --threshold 1 --vm NRU
+# Formato: tempo_cpu_ms, tempo_bloqueio_ms, nice, [paginas]  (positivo = leitura, negativo = escrita)
+#
+# O que o algoritmo faz: Cada frame tem R (referenciada) e M (modificada = suja). Classe = 2*R +
+# M. Expulsa uma pagina ao acaso da classe MAIS BAIXA nao vazia (0: R0 M0, 1: R0 M1, 2: R1 M0, 3:
+# R1 M1). Depois de cada evicao o R das restantes e posto a 0.
+#
+# Vantagem que este cenario mostra: Prefere expulsar paginas limpas (e nao usadas ha pouco): uma
+# pagina limpa e simplesmente descartada, sem escrita em disco, por isso faz menos swap-out/swap-
+# in. So precisa de 2 bits por pagina.
+#
+# Situacoes que acontecem neste cenario:
+#   - classe 2 como mais baixa (so uma limpa com R=1; as outras sujas)
+#   - classe 1 (so sujas sem uso recente)
+#   - classe 0 (limpa sem uso recente), varias vezes seguidas
+#   - classe 3 (tudo sujo e usado) -> desempate ao acaso entre 4 candidatas (ultima evicao)
+#   - R das sobreviventes a 0 depois de cada evicao
+#   - swap-in, swap-out novo, descartada com e sem copia em swap
+#
+# Resultados (acessos=21, frames=4, threshold=1); RANDOM e NRU: media de varias execucoes quando ha aleatoriedade
+#   algoritmo   page faults   swap-in   swap-out   swap total
+#   FIFO               17         6          5           11
+#   RANDOM          14.31      3.94       4.31         8.25
+#   LRU                16         5          3            8
+#   NRU                13         2          2            4
+#   CLOCK              16         5          4            9
+#
+# W1: falta(1o acesso)
+# W2: falta(1o acesso)
+# R3: falta(1o acesso)
+# W4: falta(1o acesso)
+100,0,0,[-1,-2,3,-4]
+# R5: classe 2, expulsa v3(limpa), descartada, falta(1o acesso)
+100,0,0,[5]
+# R1: hit
+# R2: hit
+100,0,0,[1,2]
+# R6: classe 1, expulsa v4(suja), swap-out novo, falta(1o acesso)
+100,0,0,[6]
+# R7: classe 0, expulsa v5(limpa), descartada, falta(1o acesso)
+100,0,0,[7]
+# R3: classe 0, expulsa v6(limpa), descartada, falta(1o acesso)
+100,0,0,[3]
+# R4: classe 0, expulsa v7(limpa), descartada, falta(swap-in)
+100,0,0,[4]
+# R9: classe 0, expulsa v3(limpa), descartada, falta(1o acesso)
+100,0,0,[9]
+# W6: classe 0, expulsa v4(limpa), descartada (copia em swap mantida), falta(1o acesso)
+100,0,0,[-6]
+# W4: classe 0, expulsa v9(limpa), descartada, falta(swap-in)
+# R2: hit
+100,0,0,[-4,2]
+# R1: hit
+100,0,0,[1]
+# W4: hit
+100,0,0,[-4]
+# W6: hit
+100,0,0,[-6]
+# R1: hit
+100,0,0,[1]
+# W7: classe 3 (4 candidatas: a vitima e escolhida ao acaso, por isso o swap-out e novo ou atualizado conforme a escolhida), falta(1o acesso)
+100,0,0,[-7]
+# W7: hit
+100,0,0,[-7]

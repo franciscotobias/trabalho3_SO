@@ -1,0 +1,32 @@
+# modo matriz
+matriz-FIFO-FIFO             | VM FIFO: acessos=126 faltas=110 swap-in=30 swap-out=16 taxa-de-faltas=0.873 | total: 2485 ms; cores=2 | mem_b=1.224s mem_c=1.366s mem_a=1.376s 
+matriz-FIFO-RANDOM           | VM RANDOM: acessos=126 faltas=88 swap-in=25 swap-out=15 taxa-de-faltas=0.698 | total: 2492 ms; cores=2 | mem_b=1.223s mem_a=1.355s mem_c=1.365s 
+matriz-FIFO-LRU              | VM LRU: acessos=126 faltas=104 swap-in=30 swap-out=15 taxa-de-faltas=0.825 | total: 2487 ms; cores=2 | mem_c=1.225s mem_b=1.366s mem_a=1.366s 
+matriz-FIFO-NRU              | VM NRU: acessos=126 faltas=78 swap-in=4 swap-out=3 taxa-de-faltas=0.619 | total: 2486 ms; cores=2 | mem_b=1.224s mem_c=1.365s mem_a=1.366s 
+matriz-FIFO-CLOCK            | VM CLOCK: acessos=126 faltas=110 swap-in=30 swap-out=16 taxa-de-faltas=0.873 | total: 2499 ms; cores=2 | mem_a=1.231s mem_b=1.374s mem_c=1.384s 
+matriz-RR-FIFO               | VM FIFO: acessos=126 faltas=108 swap-in=30 swap-out=16 taxa-de-faltas=0.857 | total: 2495 ms; cores=2 | mem_b=1.336s mem_a=1.367s mem_c=1.387s 
+matriz-RR-RANDOM             | VM RANDOM: acessos=126 faltas=82 swap-in=23 swap-out=12 taxa-de-faltas=0.651 | total: 2490 ms; cores=2 | mem_c=1.329s mem_a=1.369s mem_b=1.370s 
+matriz-RR-LRU                | VM LRU: acessos=126 faltas=107 swap-in=28 swap-out=16 taxa-de-faltas=0.849 | total: 2486 ms; cores=2 | mem_b=1.325s mem_a=1.366s mem_c=1.376s 
+matriz-RR-NRU                | VM NRU: acessos=126 faltas=78 swap-in=4 swap-out=3 taxa-de-faltas=0.619 | total: 2497 ms; cores=2 | mem_b=1.327s mem_c=1.367s mem_a=1.367s 
+matriz-RR-CLOCK              | VM CLOCK: acessos=126 faltas=110 swap-in=30 swap-out=16 taxa-de-faltas=0.873 | total: 2502 ms; cores=2 | mem_b=1.342s mem_c=1.382s mem_a=1.383s 
+matriz-MLFQ-FIFO             | VM FIFO: acessos=126 faltas=100 swap-in=29 swap-out=15 taxa-de-faltas=0.794 | total: 2530 ms; cores=2 | mem_c=1.266s mem_a=1.317s mem_b=1.408s 
+matriz-MLFQ-RANDOM           | VM RANDOM: acessos=126 faltas=87 swap-in=23 swap-out=14 taxa-de-faltas=0.690 | total: 2528 ms; cores=2 | mem_b=1.268s mem_c=1.317s mem_a=1.409s 
+matriz-MLFQ-LRU              | VM LRU: acessos=126 faltas=110 swap-in=30 swap-out=16 taxa-de-faltas=0.873 | total: 2527 ms; cores=2 | mem_a=1.265s mem_b=1.315s mem_c=1.405s 
+matriz-MLFQ-NRU              | VM NRU: acessos=126 faltas=79 swap-in=4 swap-out=2 taxa-de-faltas=0.627 | total: 2536 ms; cores=2 | mem_a=1.266s mem_c=1.316s mem_b=1.418s 
+matriz-MLFQ-CLOCK            | VM CLOCK: acessos=126 faltas=110 swap-in=30 swap-out=16 taxa-de-faltas=0.873 | total: 2541 ms; cores=2 | mem_a=1.273s mem_c=1.324s mem_b=1.416s 
+# modo cores
+cores-1                      | VM LRU: acessos=36 faltas=27 swap-in=3 swap-out=5 taxa-de-faltas=0.750 | total: 8407 ms; cores=1 | cpu_a=5.673s cpu_b=6.381s cpu_c=7.286s 
+cores-2                      | VM LRU: acessos=36 faltas=27 swap-in=3 swap-out=6 taxa-de-faltas=0.750 | total: 5069 ms; cores=2 | cpu_b=3.043s cpu_a=3.341s cpu_c=3.944s 
+cores-3                      | VM LRU: acessos=36 faltas=27 swap-in=3 swap-out=6 taxa-de-faltas=0.750 | total: 3983 ms; cores=3 | cpu_b=2.257s cpu_a=2.560s cpu_c=2.866s 
+# modo sched
+sched-FIFO                   | VM LRU: acessos=36 faltas=18 swap-in=2 swap-out=2 taxa-de-faltas=0.500 | total: 4731 ms; cores=1 | cpu_a=2.641s io_b=3.329s io_a=3.613s 
+sched-RR                     | VM LRU: acessos=36 faltas=17 swap-in=1 swap-out=1 taxa-de-faltas=0.472 | total: 4217 ms; cores=1 | io_b=1.724s io_a=1.765s cpu_a=3.100s 
+sched-MLFQ                   | VM LRU: acessos=36 faltas=18 swap-in=1 swap-out=1 taxa-de-faltas=0.500 | total: 4134 ms; cores=1 | io_b=2.560s cpu_a=2.975s io_a=3.026s 
+# modo unico
+unico-fifo-FIFO              | VM FIFO: acessos=12 faltas=9 swap-in=3 swap-out=4 taxa-de-faltas=0.750 | total: 1620 ms; cores=1 | fifo=0.435s 
+unico-random-RANDOM          | VM RANDOM: acessos=50 faltas=20 swap-in=9 swap-out=5 taxa-de-faltas=0.400 | total: 2220 ms; cores=1 | random=1.102s 
+unico-lru-LRU                | VM LRU: acessos=40 faltas=13 swap-in=2 swap-out=4 taxa-de-faltas=0.325 | total: 2210 ms; cores=1 | lru=1.102s 
+unico-nru-NRU                | VM NRU: acessos=21 faltas=13 swap-in=2 swap-out=2 taxa-de-faltas=0.619 | total: 2887 ms; cores=1 | nru=1.771s 
+unico-clock-CLOCK            | VM CLOCK: acessos=16 faltas=11 swap-in=3 swap-out=5 taxa-de-faltas=0.688 | total: 2553 ms; cores=1 | clock=1.437s 
+# modo locks
+locks                        | VM CLOCK: acessos=84 faltas=67 swap-in=26 swap-out=14 taxa-de-faltas=0.798 | total: 2076 ms; cores=2 | mem_b=0.967s mem_a=0.956s 

@@ -1,0 +1,7 @@
+# multi/io_b: segundo processo interativo (bloqueios mais longos, desfasados do io_a).
+# tempo_cpu_ms, tempo_bloqueio_ms, nice, [paginas]  (positivo = leitura, negativo = escrita)
+40,250,0,[40,-41]
+40,250,0,[40,42]
+40,250,0,[40,-41]
+40,250,0,[40,43]
+40,0,0,[40,-41]
